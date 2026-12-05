@@ -1,0 +1,81 @@
+# Secrets and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.lic
+credentials.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Native builds
+build/
+!/scripts/build/
+out/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.pdb
+*.elf
+
+# QNX proprietary SDK and images
+qnx800/
+qnx-sdk/
+*.ifs
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+
+# Large ML artifacts
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.safetensors
+*.ckpt
+
+# Local datasets and caches
+/datasets/
+data/raw/
+data/cache/
+.cache/
+
+# Runtime output
+logs/
+*.log
+*.pid
+*.sqlite
+*.sqlite3
+
+# Local archives
+*.zip
+*.7z
+*.tar.gz
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
