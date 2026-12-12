@@ -25,11 +25,11 @@ Target: December 5
 
 - [ ] QNX Everywhere registration
 - [ ] Non-commercial license activation
-- [ ] QNX Software Center installation
-- [ ] QNX SDP 8.0 installation
+- [x] QNX Software Center installation
+- [x] QNX SDP 8.0 installation
 - [ ] Virtual target setup
 - [ ] QNX boot verification
-- [ ] Native Hello World compilation
+- [x] Native Hello World compilation
 - [ ] Native executable running on QNX
 
 ## M03 - Native Real-Time Core
@@ -127,3 +127,7 @@ Target: December 15
 Append dated verification results here.
 
 No runtime or performance evidence exists at initialization.
+### 2026-12-12 08:01 WIB - M02 Build & Toolchain Check (Partial / Blocked on IFS & Runtime)
+- Verified: QNX Software Center installed in environment; `ntox86_64-gcc` (12.2.0) and binutils for `x86_64` compiled `/mnt/d/resq-rt/code/qnx/build/resq_rt_core` (`ELF 64-bit LSB pie executable, x86-64`, interpreter `/usr/lib/ldqnx-64.so.2`).
+- Blocked / Not Verified: `make` in `~/qnx_bsp` failed because `mk/qconfig.mk` is missing (`qconfig.mk` incomplete); `mkifs` failed with `Failed to open licensing library: /home/sena/qnx800/host/linux/x86_64/usr/lib/liblicense.so.1` (`license check failed`), so no `.ifs` image was built and QEMU QNX runtime execution has not occurred.
+- Repo state: `qnx/include/rt_event.h` and `qnx/src/rt_core.c` added; `ai`, `backend`, `scripts`, and `simulation` still contain only `.gitkeep` scaffold files.
