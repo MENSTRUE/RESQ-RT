@@ -1,4 +1,4 @@
-from dataclasses import dataclass, asdict
+﻿from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import List, Optional, Dict, Any
 import json
@@ -77,7 +77,7 @@ def load_checkpoint_info(ckpt_path: Path = DEFAULT_CKPT) -> Dict[str, Any]:
         return info
 
     try:
-        ckpt = torch.load(ckpt_path, map_location="cpu")
+        ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         if isinstance(ckpt, dict):
             info["loaded"] = "state_dict" in ckpt
             info["modality"] = ckpt.get("modality")
@@ -100,7 +100,7 @@ def run_tensor_inference(
     if not info.get("loaded") or not HAS_TORCH:
         return evaluate_frame_stub(seq_id=seq_id, priority=priority, confidence=0.85, ckpt_path=target_ckpt)
 
-    ckpt = torch.load(target_ckpt, map_location="cpu")
+    ckpt = torch.load(target_ckpt, map_location="cpu", weights_only=False)
     num_classes = int(ckpt.get("num_classes") or 10)
     modality = ckpt.get("modality") or "image"
     arch = ckpt.get("model_arch") or ("LightweightCNN" if modality == "image" else "ResidualMLP")
@@ -168,3 +168,4 @@ def evaluate_frame_stub(
 if __name__ == "__main__":
     print(json.dumps(load_checkpoint_info(), indent=2))
     print(json.dumps(run_tensor_inference(seq_id=10), indent=2))
+
