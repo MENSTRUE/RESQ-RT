@@ -1,3 +1,12 @@
+﻿---
+title: Resq Rt Api
+emoji: 🚀
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+app_file: app.py
+pinned: false
+---
 # RESQ-RT
 
 **Real-Time Rescue Intelligence**
