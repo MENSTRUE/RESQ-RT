@@ -1,4 +1,4 @@
-# Secrets and private configuration
+﻿# Secrets and private configuration
 .env
 .env.*
 !.env.example
@@ -50,6 +50,7 @@ qnx-sdk/
 
 # Large ML artifacts
 *.pt
+!models/resq_rt_best.pt
 *.pth
 *.onnx
 *.tflite
