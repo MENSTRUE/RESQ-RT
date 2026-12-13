@@ -1,9 +1,11 @@
-﻿from pathlib import Path
+import base64
+from pathlib import Path
 import shutil
 from huggingface_hub import hf_hub_download
 import spaces
 import gradio as gr
-from fastapi import APIRouter, File, Form, UploadFile
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 from backend.app.main import health, model_metrics, ingest_event
 from ai.detection.detector_baseline import load_checkpoint_info, run_image_inference
 
@@ -33,19 +35,31 @@ with gr.Blocks() as demo:
     btn.click(ping_gpu, outputs=out)
 
 
-async def predict_image(
-    file: UploadFile = File(...),
-    seq_id: int = Form(1),
-    priority: str = Form("PRIO_CRITICAL"),
-):
-    image_bytes = await file.read()
-    inference = run_image_inference(image_bytes=image_bytes, seq_id=seq_id, priority=priority)
+class PredictRequest(BaseModel):
+    image_base64: str
+    seq_id: int = 1
+    priority: str = "PRIO_CRITICAL"
+    filename: str = "frame.jpg"
+
+
+def predict_image(req: PredictRequest):
+    try:
+        raw_b64 = req.image_base64.split(",", 1)[-1]
+        image_bytes = base64.b64decode(raw_b64)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid base64 image: {exc}")
+
+    inference = run_image_inference(
+        image_bytes=image_bytes,
+        seq_id=req.seq_id,
+        priority=req.priority,
+    )
     return {
         "accepted": True,
-        "filename": file.filename,
+        "filename": req.filename,
         "event": {
-            "seq_id": seq_id,
-            "priority": priority,
+            "seq_id": req.seq_id,
+            "priority": req.priority,
             "confidence": inference.get("confidence", 0.0),
         },
         "inference": inference,
