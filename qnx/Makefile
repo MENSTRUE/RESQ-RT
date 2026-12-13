@@ -13,16 +13,16 @@ OUT_DIR  = build
 all: qnx-x86_64
 
 qnx-x86_64:
-    @mkdir -p $(OUT_DIR)
-    qcc -Vgcc_ntox86_64 $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_qnx_x86_64
+	@mkdir -p $(OUT_DIR)
+	qcc -Vgcc_ntox86_64 $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_qnx_x86_64
 
 qnx-aarch64:
-    @mkdir -p $(OUT_DIR)
-    qcc -Vgcc_ntoaarch64le $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_qnx_aarch64
+	@mkdir -p $(OUT_DIR)
+	qcc -Vgcc_ntoaarch64le $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_qnx_aarch64
 
 host:
-    @mkdir -p $(OUT_DIR)
-    gcc $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_host
+	@mkdir -p $(OUT_DIR)
+	gcc $(CFLAGS) $(SRCS) -o $(OUT_DIR)/resq_rt_host
 
 clean:
-    rm -f $(OUT_DIR)/resq_rt_qnx_x86_64 $(OUT_DIR)/resq_rt_qnx_aarch64 $(OUT_DIR)/resq_rt_host
+	rm -f $(OUT_DIR)/resq_rt_qnx_x86_64 $(OUT_DIR)/resq_rt_qnx_aarch64 $(OUT_DIR)/resq_rt_host
