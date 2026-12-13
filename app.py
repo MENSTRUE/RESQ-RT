@@ -1,7 +1,6 @@
 ﻿import spaces
 import gradio as gr
-import uvicorn
-from backend.app.main import app
+from backend.app.main import health, model_metrics, ingest_event
 
 
 @spaces.GPU
@@ -16,7 +15,9 @@ with gr.Blocks() as demo:
     btn.click(ping_gpu, outputs=out)
 
 
-app = gr.mount_gradio_app(app, demo, path="/ui")
-
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=7860)
+    fastapi_app, _, _ = demo.launch(server_name="0.0.0.0", prevent_thread_lock=True)
+    fastapi_app.add_api_route("/health", health, methods=["GET"])
+    fastapi_app.add_api_route("/model/metrics", model_metrics, methods=["GET"])
+    fastapi_app.add_api_route("/events", ingest_event, methods=["POST"])
+    demo.block_thread()
