@@ -1,0 +1,35 @@
+:root {
+  /* Industrial Paper (Light Theme) */
+  --bg: #f3f2ed;
+  --surface: #fbfaf6;
+  --surface-alt: #eae8e0;
+  --ink: #161614;
+  --muted: #57564f;
+  --line: #d4d1c5;
+  --line-strong: #161614;
+  --accent: #d9411e;
+  --accent-ink: #fbfaf6;
+  --ok: #1b7a43;
+  --warn: #b4690e;
+  --danger: #c62828;
+  --grid-line: rgba(22, 22, 20, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  /* Asphalt Instrument (Dark Theme) */
+  --bg: #111210;
+  --surface: #191a17;
+  --surface-alt: #22241f;
+  --ink: #efede6;
+  --muted: #9a988d;
+  --line: #2f312b;
+  --line-strong: #5c5e54;
+  --accent: #e8532f;
+  --accent-ink: #111210;
+  --ok: #38b76c;
+  --warn: #e09a2b;
+  --danger: #ef5350;
+  --grid-line: rgba(239, 237, 230, 0.06);
+  color-scheme: dark;
+}
