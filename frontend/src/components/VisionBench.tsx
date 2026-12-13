@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import { Crosshair } from 'lucide-react';
 import type { TelemetryRecord } from '../types/api';
 
@@ -21,7 +21,6 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
 
     const styles = getComputedStyle(document.documentElement);
     const bgCol = styles.getPropertyValue('--bg').trim() || '#111210';
-    const surfaceAlt = styles.getPropertyValue('--surface-alt').trim() || '#22241f';
     const inkCol = styles.getPropertyValue('--ink').trim() || '#efede6';
     const mutedCol = styles.getPropertyValue('--muted').trim() || '#9a988d';
     const lineCol = styles.getPropertyValue('--line').trim() || '#2f312b';
@@ -34,70 +33,12 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
     const H = 480;
     ctx.clearRect(0, 0, W, H);
 
-    // 1. Base scene background
     ctx.fillStyle = bgCol;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Ground deck & perspective corridor lines (industrial rescue lane)
-    const horizonY = 235;
-    ctx.fillStyle = surfaceAlt;
-    ctx.globalAlpha = 0.45;
-    ctx.fillRect(0, horizonY, W, H - horizonY);
-    ctx.globalAlpha = 1;
-
+    // Coordinate grid (80px X, 60px Y)
     ctx.strokeStyle = lineCol;
     ctx.lineWidth = 1;
-
-    // Perspective floor guide lines
-    const vanishX = 320;
-    for (let x = -320; x <= 960; x += 80) {
-      ctx.beginPath();
-      ctx.moveTo(vanishX + (x - vanishX) * 0.25, horizonY);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-    }
-
-    // Horizontal depth lines on ground
-    for (let y = horizonY + 28; y < H; y += 36) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-      ctx.stroke();
-    }
-
-    // Horizon rule
-    ctx.strokeStyle = lineStrong;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY);
-    ctx.lineTo(W, horizonY);
-    ctx.stroke();
-
-    // 3. Structural landmarks along corridor (gantry posts & barriers)
-    const posts = [
-      { x: 78, top: 96, bot: 268, w: 10 },
-      { x: 552, top: 96, bot: 268, w: 10 },
-      { x: 185, top: 158, bot: 244, w: 6 },
-      { x: 449, top: 158, bot: 244, w: 6 },
-    ];
-    for (const p of posts) {
-      ctx.fillStyle = surfaceAlt;
-      ctx.strokeStyle = lineStrong;
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(p.x, p.top, p.w, p.bot - p.top);
-      ctx.strokeRect(p.x, p.top, p.w, p.bot - p.top);
-    }
-
-    // Overhead beam line
-    ctx.strokeStyle = lineCol;
-    ctx.beginPath();
-    ctx.moveTo(78, 108);
-    ctx.lineTo(562, 108);
-    ctx.stroke();
-
-    // 4. Coordinate grid overlay (every 80px X, 60px Y)
-    ctx.strokeStyle = lineCol;
-    ctx.globalAlpha = 0.55;
     for (let gx = 80; gx < W; gx += 80) {
       ctx.beginPath();
       ctx.moveTo(gx, 0);
@@ -110,33 +51,43 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
       ctx.lineTo(W, gy);
       ctx.stroke();
     }
-    ctx.globalAlpha = 1;
 
-    // 5. Draw bounding box projection when inference event is present
+    // Center datum lines
+    ctx.strokeStyle = lineStrong;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 0);
+    ctx.lineTo(W / 2, H);
+    ctx.moveTo(0, H / 2);
+    ctx.lineTo(W, H / 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Project exact bbox_xyxy returned by inference API
     if (bbox && bbox.length === 4 && inf) {
       const [x1, y1, x2, y2] = bbox;
-      const bw = Math.max(8, x2 - x1);
-      const bh = Math.max(8, y2 - y1);
+      const bw = Math.max(4, x2 - x1);
+      const bh = Math.max(4, y2 - y1);
       const boxColor = isCritical ? accentCol : okCol;
 
-      // Subtle silhouette figure inside box so operator sees spatial context
-      const cx = x1 + bw * 0.5;
-      const headR = Math.max(8, Math.min(20, bw * 0.11));
-      const headY = y1 + bh * 0.24;
-      ctx.fillStyle = inkCol;
-      ctx.globalAlpha = 0.16;
+      // Dashed projection lines from frame edges to top-left & bottom-right corners
+      ctx.strokeStyle = boxColor;
+      ctx.globalAlpha = 0.35;
+      ctx.setLineDash([3, 3]);
       ctx.beginPath();
-      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(cx - bw * 0.18, headY + headR + 4, bw * 0.36, bh * 0.45);
+      ctx.moveTo(0, y1);
+      ctx.lineTo(x1, y1);
+      ctx.moveTo(x1, 0);
+      ctx.lineTo(x1, y1);
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(W, y2);
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2, H);
+      ctx.stroke();
+      ctx.setLineDash([]);
       ctx.globalAlpha = 1;
 
-      // Box fill & border
-      ctx.fillStyle = boxColor;
-      ctx.globalAlpha = 0.12;
-      ctx.fillRect(x1, y1, bw, bh);
-      ctx.globalAlpha = 1;
-
+      // Box border
       ctx.strokeStyle = boxColor;
       ctx.lineWidth = 2;
       ctx.strokeRect(x1, y1, bw, bh);
@@ -151,9 +102,9 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
       ctx.moveTo(x2 - c, y2); ctx.lineTo(x2, y2); ctx.lineTo(x2, y2 - c);
       ctx.stroke();
 
-      // Label tag above box
-      const tag = `${inf.predicted_label ?? 'OBJ'} · ${(inf.confidence * 100).toFixed(2)}%`;
-      ctx.font = '600 13px "JetBrains Mono", monospace';
+      // Label tag
+      const tag = `${inf.predicted_label ?? 'OBJ'} · ${(inf.confidence * 100).toFixed(2)}% · ${bw}×${bh}px`;
+      ctx.font = '600 12px "JetBrains Mono", monospace';
       const tagW = ctx.measureText(tag).width + 14;
       const tagY = y1 >= 26 ? y1 - 24 : y1 + 4;
       ctx.fillStyle = boxColor;
@@ -162,13 +113,14 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
       ctx.fillText(tag, x1 + 7, tagY + 15);
     }
 
-    // 6. Corner coordinate labels
+    // Frame bounds labels
     ctx.font = '500 11px "JetBrains Mono", monospace';
     ctx.fillStyle = mutedCol;
     ctx.fillText('0,0', 10, 18);
     ctx.fillText('640,0', W - 46, 18);
     ctx.fillText('0,480', 10, H - 10);
     ctx.fillText('640,480', W - 54, H - 10);
+    ctx.fillStyle = inkCol;
   }, [record, isStreaming, bbox, inf, isCritical]);
 
   return (
@@ -190,7 +142,7 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
             </span>
           )}
           <span className="rounded-control border border-[var(--line)] px-2 py-0.5 text-[var(--muted)]">
-            CAM0 // CORRIDOR & TENSOR PROJECTION
+            BBOX_XYXY PROJECTION
           </span>
         </div>
       </div>
@@ -200,15 +152,15 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
           ref={canvasRef}
           width={640}
           height={480}
-          className="h-full w-full block"
+          className="block h-full w-full"
         />
         {!inf && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[var(--bg)]/45 p-4 text-center">
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
             <p className="font-mono text-xs font-semibold uppercase text-[var(--ink)]">
-              Corridor Scene Ready — No Active Target Lock
+              Coordinate Frame Ready — Awaiting Inference
             </p>
             <p className="mt-1 max-w-xs text-xs text-[var(--muted)]">
-              Dispatch an event or toggle Live Stream to project <code className="font-mono">bbox_xyxy</code> onto the sensor frame.
+              Dispatch an event or start Live Stream to project <code className="font-mono">bbox_xyxy</code> from <code className="font-mono">POST /events</code>.
             </p>
           </div>
         )}
