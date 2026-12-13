@@ -1,0 +1,21 @@
+{
+  "environment": "kaggle_notebook",
+  "device": "cuda",
+  "dataset_path": "/kaggle/input/datasets/loliwibu/resq-rt-nomad-actor001-010/Actor001-Actor010",
+  "modality": "image",
+  "model_arch": "LightweightCNN",
+  "num_classes": 10,
+  "total_samples": 4575,
+  "train_samples": 3660,
+  "val_samples": 915,
+  "best_epoch": 22,
+  "best_val_accuracy": 1.0,
+  "best_val_loss": 0.2966,
+  "macro_f1": 1.0,
+  "mean_confidence": 0.9687,
+  "avg_inference_ms_per_sample": 0.4112,
+  "training_time_sec": 20607.21,
+  "onnx_exported": false,
+  "qnx_runtime_verified": false,
+  "verified_by_human": false
+}
