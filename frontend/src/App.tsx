@@ -6,6 +6,7 @@ import {
   getDebugModel,
   getHealth,
   getModelMetrics,
+  predictImageFrame,
 } from './services/resqApi';
 import type {
   DebugModelResponse,
@@ -88,6 +89,39 @@ export default function App() {
       setApiStatus('online');
     } catch (err) {
       setDispatchError(err instanceof Error ? err.message : 'Dispatch failed.');
+    } finally {
+      setDispatching(false);
+    }
+  };
+
+  const handlePredictImage = async (filename: string, base64DataUrl: string) => {
+    setDispatching(true);
+    setDispatchError(null);
+    streamSeq.current += 1;
+    const nextSeq = streamSeq.current;
+    try {
+      const { response, rttMs } = await predictImageFrame({
+        image_base64: base64DataUrl,
+        seq_id: nextSeq,
+        priority: 'PRIO_CRITICAL',
+        filename,
+      });
+      const record: TelemetryRecord = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: new Date().toLocaleTimeString('en-GB', { hour12: false }),
+        payload: {
+          seq_id: nextSeq,
+          priority: 'PRIO_CRITICAL',
+          confidence: response.inference.confidence,
+        },
+        response,
+        rttMs,
+      };
+      setRecords((prev) => [record, ...prev].slice(0, 50));
+      setSelected(record);
+      setApiStatus('online');
+    } catch (err) {
+      setDispatchError(err instanceof Error ? err.message : 'Image inference failed.');
     } finally {
       setDispatching(false);
     }
@@ -291,7 +325,12 @@ export default function App() {
             {/* Asymmetric 1.6fr : 1fr Operations Grid */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-6">
-                <VisionBench record={activeRecord} isStreaming={isStreaming} />
+                <VisionBench
+                  record={activeRecord}
+                  isStreaming={isStreaming}
+                  inferring={dispatching}
+                  onPredictImage={handlePredictImage}
+                />
                 <TelemetryTable
                   records={records}
                   selectedId={activeRecord?.id ?? null}
@@ -310,7 +349,7 @@ export default function App() {
                   error={dispatchError}
                 />
 
-                {/* Raw Payload Inspector (proper wrapping, zero clipping) */}
+                {/* Raw Payload Inspector */}
                 <section
                   aria-label="Raw JSON Payload Inspector"
                   className="rounded-panel border border-[var(--line)] bg-[var(--surface)] p-4"
@@ -325,7 +364,7 @@ export default function App() {
                   <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-control border border-[var(--line)] bg-[var(--bg)] p-3 font-mono text-xs leading-relaxed text-[var(--ink)]">
                     {activeRecord
                       ? JSON.stringify(activeRecord.response, null, 2)
-                      : 'Dispatch an event to inspect the exact JSON response returned by POST /events.'}
+                      : 'Load a frame or dispatch an event to inspect the exact JSON response returned by the gateway.'}
                   </pre>
                 </section>
               </div>
@@ -394,7 +433,7 @@ export default function App() {
                 <h3 className="mt-1 font-display text-xl font-bold uppercase">FastAPI + LightweightCNN</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                   Loads <code className="font-mono">resq_rt_best.pt</code> directly in PyTorch, returning
-                  bounding-box coordinates, class predictions, and model provenance metadata.
+                  real-time class predictions and model provenance metadata on every uploaded sensor frame.
                 </p>
               </article>
 
@@ -402,8 +441,8 @@ export default function App() {
                 <div className="font-mono text-xs font-semibold text-[var(--accent)]">STAGE 03 // BENCH UI</div>
                 <h3 className="mt-1 font-display text-xl font-bold uppercase">Safety Telemetry Console</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                  Provides calibrated 640×480 bounding-box projection, RTT measurements, audit logging, and
-                  transparent verification status without fabricated metrics.
+                  Provides live frame classification, RTT measurements, audit logging, and transparent
+                  verification status without fabricated metrics.
                 </p>
               </article>
             </div>

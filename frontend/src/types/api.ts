@@ -35,6 +35,13 @@ export interface EventRequestPayload {
   confidence: number;
 }
 
+export interface PredictImagePayload {
+  image_base64: string;
+  seq_id: number;
+  priority: PriorityLevel;
+  filename: string;
+}
+
 export interface InferenceResult {
   seq_id: number;
   priority: PriorityLevel;
@@ -48,6 +55,7 @@ export interface InferenceResult {
 
 export interface EventResponse {
   accepted: boolean;
+  filename?: string;
   event: EventRequestPayload;
   inference: InferenceResult;
   qnx_runtime_verified: boolean;

@@ -4,13 +4,14 @@ import type {
   EventResponse,
   HealthResponse,
   ModelMetricsResponse,
+  PredictImagePayload,
 } from '../types/api';
 
 export const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
   'https://syaefur-resq-rt-api.hf.space';
 
-async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 15000): Promise<T> {
+async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 20000): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -57,5 +58,29 @@ export async function dispatchTelemetryEvent(
     body: JSON.stringify(payload),
   });
   const rttMs = Math.round(performance.now() - t0);
+  return { response, rttMs };
+}
+
+export async function predictImageFrame(
+  payload: PredictImagePayload
+): Promise<{ response: EventResponse; rttMs: number }> {
+  const t0 = performance.now();
+  const raw = await fetchJson<Partial<EventResponse> & Pick<EventResponse, 'accepted' | 'event' | 'inference'>>(
+    '/predict',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }
+  );
+  const rttMs = Math.round(performance.now() - t0);
+  const response: EventResponse = {
+    accepted: raw.accepted,
+    filename: raw.filename ?? payload.filename,
+    event: raw.event,
+    inference: raw.inference,
+    qnx_runtime_verified: Boolean(raw.qnx_runtime_verified ?? false),
+    verified_by_human: Boolean(raw.verified_by_human ?? raw.inference?.verified_by_human ?? false),
+  };
   return { response, rttMs };
 }

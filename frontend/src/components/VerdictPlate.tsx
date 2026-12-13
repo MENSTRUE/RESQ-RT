@@ -11,7 +11,9 @@ export const VerdictPlate: React.FC<VerdictPlateProps> = ({ record, loading }) =
   const inf = record?.response.inference;
   const priority = record?.payload.priority;
   const isCritical = priority === 'PRIO_CRITICAL';
-  const isTensor = inf?.model_source === 'kaggle_resq_rt_best_pt_tensor';
+  const isRealModel =
+    inf?.model_source === 'kaggle_resq_rt_best_pt_image' ||
+    inf?.model_source === 'kaggle_resq_rt_best_pt_tensor';
 
   return (
     <section
@@ -62,7 +64,7 @@ export const VerdictPlate: React.FC<VerdictPlateProps> = ({ record, loading }) =
               </div>
               <p className="mt-2 font-mono text-xs text-[var(--muted)]">
                 Source:{' '}
-                <span className={isTensor ? 'font-semibold text-[var(--ok)]' : 'font-semibold text-[var(--warn)]'}>
+                <span className={isRealModel ? 'font-semibold text-[var(--ok)]' : 'font-semibold text-[var(--warn)]'}>
                   {inf.model_source}
                 </span>{' '}
                 · Class Index: <span className="tabular text-[var(--ink)]">{inf.predicted_class_idx ?? '—'}</span>
@@ -71,10 +73,10 @@ export const VerdictPlate: React.FC<VerdictPlateProps> = ({ record, loading }) =
           ) : (
             <div>
               <h2 className="font-display text-3xl font-bold uppercase leading-none tracking-tight text-[var(--muted)]">
-                STANDBY — AWAITING EVENT
+                STANDBY — AWAITING FRAME
               </h2>
               <p className="mt-1.5 text-sm text-[var(--muted)]">
-                Use the Priority Event Console on the right to dispatch a live tensor request to the gateway.
+                Click Load Frame to run real LightweightCNN inference (resq_rt_best.pt) on a dataset image.
               </p>
             </div>
           )}
@@ -98,7 +100,7 @@ export const VerdictPlate: React.FC<VerdictPlateProps> = ({ record, loading }) =
         </div>
       </div>
 
-      {/* Honest Verification Boundary Footer (per SKILL.md Section 8) */}
+      {/* Honest Verification Boundary Footer */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] bg-[var(--surface-alt)] px-4 py-2 font-mono text-[11px]">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 text-[var(--muted)]">
@@ -117,7 +119,7 @@ export const VerdictPlate: React.FC<VerdictPlateProps> = ({ record, loading }) =
           </span>
         </div>
         <span className="text-[var(--muted)]">
-          BBOX: {inf ? `[${inf.bbox_xyxy.join(', ')}]` : '[—, —, —, —]'}
+          INPUT: {record?.response.filename ?? '128×128 RGB TENSOR'}
         </span>
       </div>
     </section>
