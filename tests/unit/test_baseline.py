@@ -38,6 +38,10 @@ class TestResqRtBaseline(unittest.TestCase):
         self.assertEqual(health()["status"], "ok")
         ev_res = ingest_event(EventIn(seq_id=2, priority="PRIO_CRITICAL", confidence=0.9))
         self.assertTrue(ev_res["accepted"])
+        self.assertIn("inference", ev_res)
+        self.assertEqual(ev_res["inference"]["seq_id"], 2)
+        self.assertFalse(ev_res["verified_by_human"])
+        self.assertFalse(ev_res["qnx_runtime_verified"])
 
 
 if __name__ == "__main__":

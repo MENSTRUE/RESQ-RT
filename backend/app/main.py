@@ -1,6 +1,7 @@
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import json
+import sys
 
 try:
     from fastapi import FastAPI
@@ -13,7 +14,12 @@ except ModuleNotFoundError:
     HAS_FASTAPI = False
 
 
-METRICS_PATH = Path(__file__).resolve().parents[2] / "reports" / "experiments" / "metrics.json"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+METRICS_PATH = ROOT_DIR / "reports" / "experiments" / "metrics.json"
+if str(ROOT_DIR / "ai" / "detection") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "ai" / "detection"))
+
+from detector_baseline import run_tensor_inference
 
 
 if HAS_FASTAPI:
@@ -55,14 +61,21 @@ def model_metrics() -> dict:
 
 
 def ingest_event(ev: EventIn) -> dict:
+    ev_dict = ev.to_dict()
+    infer = run_tensor_inference(
+        seq_id=int(ev_dict["seq_id"]),
+        priority=str(ev_dict.get("priority", "PRIO_CRITICAL")),
+    )
     return {
         "accepted": True,
-        "event": ev.to_dict(),
+        "event": ev_dict,
+        "inference": infer,
+        "qnx_runtime_verified": False,
         "verified_by_human": False,
     }
 
 
-app = FastAPI(title="RESQ-RT Gateway API", version="0.2.0") if HAS_FASTAPI else None
+app = FastAPI(title="RESQ-RT Gateway API", version="0.3.0") if HAS_FASTAPI else None
 if app is not None:
     app.add_api_route("/health", health, methods=["GET"])
     app.add_api_route("/model/metrics", model_metrics, methods=["GET"])
