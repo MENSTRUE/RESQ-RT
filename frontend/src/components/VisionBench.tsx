@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Crosshair } from 'lucide-react';
 import type { TelemetryRecord } from '../types/api';
 
@@ -8,20 +8,168 @@ interface VisionBenchProps {
 }
 
 export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const inf = record?.response.inference;
   const bbox = inf?.bbox_xyxy;
   const isCritical = record?.payload.priority === 'PRIO_CRITICAL';
-  const boxColor = isCritical ? 'var(--accent)' : 'var(--ok)';
 
-  const boxStyle = bbox
-    ? {
-        left: `${(bbox[0] / 640) * 100}%`,
-        top: `${(bbox[1] / 480) * 100}%`,
-        width: `${((bbox[2] - bbox[0]) / 640) * 100}%`,
-        height: `${((bbox[3] - bbox[1]) / 480) * 100}%`,
-        borderColor: boxColor,
-      }
-    : null;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const styles = getComputedStyle(document.documentElement);
+    const bgCol = styles.getPropertyValue('--bg').trim() || '#111210';
+    const surfaceAlt = styles.getPropertyValue('--surface-alt').trim() || '#22241f';
+    const inkCol = styles.getPropertyValue('--ink').trim() || '#efede6';
+    const mutedCol = styles.getPropertyValue('--muted').trim() || '#9a988d';
+    const lineCol = styles.getPropertyValue('--line').trim() || '#2f312b';
+    const lineStrong = styles.getPropertyValue('--line-strong').trim() || '#5c5e54';
+    const accentCol = styles.getPropertyValue('--accent').trim() || '#e8532f';
+    const accentInk = styles.getPropertyValue('--accent-ink').trim() || '#111210';
+    const okCol = styles.getPropertyValue('--ok').trim() || '#38b76c';
+
+    const W = 640;
+    const H = 480;
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Base scene background
+    ctx.fillStyle = bgCol;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Ground deck & perspective corridor lines (industrial rescue lane)
+    const horizonY = 235;
+    ctx.fillStyle = surfaceAlt;
+    ctx.globalAlpha = 0.45;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = lineCol;
+    ctx.lineWidth = 1;
+
+    // Perspective floor guide lines
+    const vanishX = 320;
+    for (let x = -320; x <= 960; x += 80) {
+      ctx.beginPath();
+      ctx.moveTo(vanishX + (x - vanishX) * 0.25, horizonY);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+
+    // Horizontal depth lines on ground
+    for (let y = horizonY + 28; y < H; y += 36) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    // Horizon rule
+    ctx.strokeStyle = lineStrong;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY);
+    ctx.lineTo(W, horizonY);
+    ctx.stroke();
+
+    // 3. Structural landmarks along corridor (gantry posts & barriers)
+    const posts = [
+      { x: 78, top: 96, bot: 268, w: 10 },
+      { x: 552, top: 96, bot: 268, w: 10 },
+      { x: 185, top: 158, bot: 244, w: 6 },
+      { x: 449, top: 158, bot: 244, w: 6 },
+    ];
+    for (const p of posts) {
+      ctx.fillStyle = surfaceAlt;
+      ctx.strokeStyle = lineStrong;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(p.x, p.top, p.w, p.bot - p.top);
+      ctx.strokeRect(p.x, p.top, p.w, p.bot - p.top);
+    }
+
+    // Overhead beam line
+    ctx.strokeStyle = lineCol;
+    ctx.beginPath();
+    ctx.moveTo(78, 108);
+    ctx.lineTo(562, 108);
+    ctx.stroke();
+
+    // 4. Coordinate grid overlay (every 80px X, 60px Y)
+    ctx.strokeStyle = lineCol;
+    ctx.globalAlpha = 0.55;
+    for (let gx = 80; gx < W; gx += 80) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (let gy = 60; gy < H; gy += 60) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // 5. Draw bounding box projection when inference event is present
+    if (bbox && bbox.length === 4 && inf) {
+      const [x1, y1, x2, y2] = bbox;
+      const bw = Math.max(8, x2 - x1);
+      const bh = Math.max(8, y2 - y1);
+      const boxColor = isCritical ? accentCol : okCol;
+
+      // Subtle silhouette figure inside box so operator sees spatial context
+      const cx = x1 + bw * 0.5;
+      const headR = Math.max(8, Math.min(20, bw * 0.11));
+      const headY = y1 + bh * 0.24;
+      ctx.fillStyle = inkCol;
+      ctx.globalAlpha = 0.16;
+      ctx.beginPath();
+      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(cx - bw * 0.18, headY + headR + 4, bw * 0.36, bh * 0.45);
+      ctx.globalAlpha = 1;
+
+      // Box fill & border
+      ctx.fillStyle = boxColor;
+      ctx.globalAlpha = 0.12;
+      ctx.fillRect(x1, y1, bw, bh);
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = boxColor;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x1, y1, bw, bh);
+
+      // Corner brackets
+      const c = 14;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1 + c); ctx.lineTo(x1, y1); ctx.lineTo(x1 + c, y1);
+      ctx.moveTo(x2 - c, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y1 + c);
+      ctx.moveTo(x1, y2 - c); ctx.lineTo(x1, y2); ctx.lineTo(x1 + c, y2);
+      ctx.moveTo(x2 - c, y2); ctx.lineTo(x2, y2); ctx.lineTo(x2, y2 - c);
+      ctx.stroke();
+
+      // Label tag above box
+      const tag = `${inf.predicted_label ?? 'OBJ'} · ${(inf.confidence * 100).toFixed(2)}%`;
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      const tagW = ctx.measureText(tag).width + 14;
+      const tagY = y1 >= 26 ? y1 - 24 : y1 + 4;
+      ctx.fillStyle = boxColor;
+      ctx.fillRect(x1, tagY, tagW, 22);
+      ctx.fillStyle = accentInk;
+      ctx.fillText(tag, x1 + 7, tagY + 15);
+    }
+
+    // 6. Corner coordinate labels
+    ctx.font = '500 11px "JetBrains Mono", monospace';
+    ctx.fillStyle = mutedCol;
+    ctx.fillText('0,0', 10, 18);
+    ctx.fillText('640,0', W - 46, 18);
+    ctx.fillText('0,480', 10, H - 10);
+    ctx.fillText('640,480', W - 54, H - 10);
+  }, [record, isStreaming, bbox, inf, isCritical]);
 
   return (
     <section
@@ -42,73 +190,25 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
             </span>
           )}
           <span className="rounded-control border border-[var(--line)] px-2 py-0.5 text-[var(--muted)]">
-            CAM0 // TENSOR PROJECTION
+            CAM0 // CORRIDOR & TENSOR PROJECTION
           </span>
         </div>
       </div>
 
-      {/* Calibrated Grid Canvas */}
-      <div className="bench-grid relative aspect-[4/3] w-full overflow-hidden rounded-control border border-[var(--line-strong)] bg-[var(--bg)]">
-        {/* Axis Ruler Ticks */}
-        <div className="pointer-events-none absolute left-2 top-2 font-mono text-[10px] text-[var(--muted)]">
-          0,0
-        </div>
-        <div className="pointer-events-none absolute right-2 top-2 font-mono text-[10px] text-[var(--muted)]">
-          640,0
-        </div>
-        <div className="pointer-events-none absolute bottom-2 left-2 font-mono text-[10px] text-[var(--muted)]">
-          0,480
-        </div>
-        <div className="pointer-events-none absolute bottom-2 right-2 font-mono text-[10px] text-[var(--muted)]">
-          640,480
-        </div>
-
-        {/* Center Optical Reticle */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-30">
-          <div className="h-px w-full bg-[var(--line-strong)]" />
-          <div className="absolute h-full w-px bg-[var(--line-strong)]" />
-          <div className="absolute h-28 w-28 rounded-full border border-[var(--line-strong)]" />
-        </div>
-
-        {/* Bounding Box Overlay */}
-        {boxStyle && inf ? (
-          <div
-            style={boxStyle}
-            className="absolute border-2 transition-all duration-200"
-          >
-            {/* Corner Brackets */}
-            <span
-              style={{ borderColor: boxColor }}
-              className="absolute -left-0.5 -top-0.5 h-3 w-3 border-l-[3px] border-t-[3px]"
-            />
-            <span
-              style={{ borderColor: boxColor }}
-              className="absolute -right-0.5 -top-0.5 h-3 w-3 border-r-[3px] border-t-[3px]"
-            />
-            <span
-              style={{ borderColor: boxColor }}
-              className="absolute -bottom-0.5 -left-0.5 h-3 w-3 border-b-[3px] border-l-[3px]"
-            />
-            <span
-              style={{ borderColor: boxColor }}
-              className="absolute -bottom-0.5 -right-0.5 h-3 w-3 border-b-[3px] border-r-[3px]"
-            />
-
-            {/* Coordinate & Class Tag */}
-            <div
-              style={{ backgroundColor: boxColor }}
-              className="absolute -top-6 left-0 whitespace-nowrap px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-ink)] tabular"
-            >
-              {inf.predicted_label ?? 'OBJ'} · {(inf.confidence * 100).toFixed(2)}%
-            </div>
-          </div>
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-            <p className="font-mono text-xs font-semibold uppercase text-[var(--muted)]">
-              Viewport Ready — No Bounding Box Projected
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-control border border-[var(--line-strong)] bg-[var(--bg)]">
+        <canvas
+          ref={canvasRef}
+          width={640}
+          height={480}
+          className="h-full w-full block"
+        />
+        {!inf && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[var(--bg)]/45 p-4 text-center">
+            <p className="font-mono text-xs font-semibold uppercase text-[var(--ink)]">
+              Corridor Scene Ready — No Active Target Lock
             </p>
             <p className="mt-1 max-w-xs text-xs text-[var(--muted)]">
-              Dispatch an event or toggle Live Stream to project live <code className="font-mono">bbox_xyxy</code> coordinates.
+              Dispatch an event or toggle Live Stream to project <code className="font-mono">bbox_xyxy</code> onto the sensor frame.
             </p>
           </div>
         )}
