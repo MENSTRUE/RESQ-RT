@@ -131,3 +131,7 @@ No runtime or performance evidence exists at initialization.
 - Verified: QNX Software Center installed in environment; `ntox86_64-gcc` (12.2.0) and binutils for `x86_64` compiled `/mnt/d/resq-rt/code/qnx/build/resq_rt_core` (`ELF 64-bit LSB pie executable, x86-64`, interpreter `/usr/lib/ldqnx-64.so.2`).
 - Blocked / Not Verified: `make` in `~/qnx_bsp` failed because `mk/qconfig.mk` is missing (`qconfig.mk` incomplete); `mkifs` failed with `Failed to open licensing library: /home/sena/qnx800/host/linux/x86_64/usr/lib/liblicense.so.1` (`license check failed`), so no `.ifs` image was built and QEMU QNX runtime execution has not occurred.
 - Repo state: `qnx/include/rt_event.h` and `qnx/src/rt_core.c` added; `ai`, `backend`, `scripts`, and `simulation` still contain only `.gitkeep` scaffold files.
+## Kaggle Baseline & Tensor Inference Integration
+- Trained `LightweightCNN` on NOMAD `Actor001`-`Actor010` (4,575 images) on Kaggle GPU.
+- Integrated `models/resq_rt_best.pt` metadata, tensor inference path, and `reports/experiments/metrics.json`.
+- `qnx_runtime_verified` remains `false`; `verified_by_human` remains `false`.
