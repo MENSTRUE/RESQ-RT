@@ -7,14 +7,14 @@ interface VisionBenchProps {
   isStreaming: boolean;
 }
 
-const DEFAULT_LOOP_VIDEO =
-  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+type MediaKind = 'image' | 'video';
 
 export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [videoSrc, setVideoSrc] = useState<string>(DEFAULT_LOOP_VIDEO);
-  const [videoError, setVideoError] = useState<boolean>(false);
-  const [sourceLabel, setSourceLabel] = useState<string>('LOOP FEED // SAMPLE CLIP');
+  const [mediaSrc, setMediaSrc] = useState<string | null>(null);
+  const [mediaKind, setMediaKind] = useState<MediaKind>('image');
+  const [mediaError, setMediaError] = useState<boolean>(false);
+  const [sourceLabel, setSourceLabel] = useState<string>('GRID // NO FRAME LOADED');
 
   const inf = record?.response.inference;
   const bbox = inf?.bbox_xyxy;
@@ -25,15 +25,17 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
     const file = e.target.files?.[0];
     if (!file) return;
     const nextUrl = URL.createObjectURL(file);
-    setVideoError(false);
-    setVideoSrc(nextUrl);
-    setSourceLabel(`LOCAL LOOP // ${file.name.slice(0, 22)}`);
+    const kind: MediaKind = file.type.startsWith('video/') ? 'video' : 'image';
+    setMediaError(false);
+    setMediaKind(kind);
+    setMediaSrc(nextUrl);
+    setSourceLabel(`${kind.toUpperCase()} // ${file.name.slice(0, 24)}`);
   };
 
-  const handleReset = () => {
-    setVideoError(false);
-    setVideoSrc(DEFAULT_LOOP_VIDEO);
-    setSourceLabel('LOOP FEED // SAMPLE CLIP');
+  const handleClearMedia = () => {
+    setMediaError(false);
+    setMediaSrc(null);
+    setSourceLabel('GRID // NO FRAME LOADED');
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -74,52 +76,62 @@ export const VisionBench: React.FC<VisionBenchProps> = ({ record, isStreaming })
           <input
             ref={fileInputRef}
             type="file"
-            accept="video/mp4,video/webm,video/ogg"
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/ogg"
             onChange={handleFileChange}
             className="sr-only"
-            id="local-loop-video"
+            id="local-media-frame"
           />
           <label
-            htmlFor="local-loop-video"
+            htmlFor="local-media-frame"
             className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-control border border-[var(--line-strong)] bg-[var(--surface-alt)] px-2 py-0.5 text-[var(--ink)] hover:border-[var(--accent)]"
           >
             <Upload className="h-3 w-3" aria-hidden="true" />
-            Load Video
+            Load Frame
           </label>
 
-          {sourceLabel !== 'LOOP FEED // SAMPLE CLIP' && (
+          {mediaSrc && (
             <button
               type="button"
-              onClick={handleReset}
-              aria-label="Reset to default looping clip"
+              onClick={handleClearMedia}
+              aria-label="Clear loaded frame"
               className="inline-flex min-h-[30px] items-center gap-1 rounded-control border border-[var(--line)] px-2 py-0.5 text-[var(--muted)] hover:text-[var(--ink)]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              Reset
+              Clear
             </button>
           )}
         </div>
       </div>
 
       <div className="bench-grid relative aspect-[4/3] w-full overflow-hidden rounded-control border border-[var(--line-strong)] bg-[var(--bg)]">
-        {!videoError ? (
-          <video
-            key={videoSrc}
-            src={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            onError={() => setVideoError(true)}
-            className="h-full w-full object-cover opacity-85"
-          />
+        {mediaSrc && !mediaError ? (
+          mediaKind === 'video' ? (
+            <video
+              key={mediaSrc}
+              src={mediaSrc}
+              autoPlay
+              loop
+              muted
+              playsInline
+              onError={() => setMediaError(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <img
+              key={mediaSrc}
+              src={mediaSrc}
+              alt={sourceLabel}
+              onError={() => setMediaError(true)}
+              className="h-full w-full object-cover"
+            />
+          )
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
             <p className="font-mono text-xs font-semibold uppercase text-[var(--ink)]">
-              Video Stream Unavailable — Coordinate Grid Active
+              {mediaError ? 'Unable to Render Selected File' : 'Coordinate Grid Active'}
             </p>
             <p className="mt-1 max-w-xs text-xs text-[var(--muted)]">
-              Click Load Video to attach a local MP4/WebM clip for looping overlay.
+              Click Load Frame to display a dataset JPG/PNG frame or looping video clip under the bbox projection.
             </p>
           </div>
         )}
