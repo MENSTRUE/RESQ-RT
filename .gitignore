@@ -89,3 +89,13 @@ final_pitch_build/
 demo_resq_rt*.mp4
 demo_resq_rt*.srt
 make_*.py
+
+# Local demo video, build & zip artifacts
+RESQ-RT_*_Pack.zip
+demo_video_output/
+cinematic_build/
+final_pitch_build/
+demo_resq_rt*.mp4
+demo_resq_rt*.srt
+make_*.py
+qnx_edge/build/
