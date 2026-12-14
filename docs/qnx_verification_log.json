@@ -1,0 +1,557 @@
+[
+  {
+    "timestamp_utc": "2026-12-14T13:40:40Z",
+    "qnx_event": {
+      "seq_id": 300,
+      "priority": "PRIO_NORMAL",
+      "confidence": 0.875,
+      "qnx_sched_prio": 20,
+      "qnx_ipc_latency_us": 1.64,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1319.26,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 300,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.875
+      },
+      "inference": {
+        "seq_id": 300,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:41Z",
+    "qnx_event": {
+      "seq_id": 100,
+      "priority": "PRIO_CRITICAL",
+      "confidence": 0.9941,
+      "qnx_sched_prio": 60,
+      "qnx_ipc_latency_us": 5038.63,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1132.5,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 100,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941
+      },
+      "inference": {
+        "seq_id": 100,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:42Z",
+    "qnx_event": {
+      "seq_id": 200,
+      "priority": "PRIO_HIGH",
+      "confidence": 0.942,
+      "qnx_sched_prio": 40,
+      "qnx_ipc_latency_us": 7580.57,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1205.67,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 200,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.942
+      },
+      "inference": {
+        "seq_id": 200,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:44Z",
+    "qnx_event": {
+      "seq_id": 101,
+      "priority": "PRIO_CRITICAL",
+      "confidence": 0.9941,
+      "qnx_sched_prio": 60,
+      "qnx_ipc_latency_us": 10.33,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1419.7,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 101,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941
+      },
+      "inference": {
+        "seq_id": 101,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:45Z",
+    "qnx_event": {
+      "seq_id": 201,
+      "priority": "PRIO_HIGH",
+      "confidence": 0.942,
+      "qnx_sched_prio": 40,
+      "qnx_ipc_latency_us": 10.02,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1096.59,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 201,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.942
+      },
+      "inference": {
+        "seq_id": 201,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:45Z",
+    "qnx_event": {
+      "seq_id": 301,
+      "priority": "PRIO_NORMAL",
+      "confidence": 0.875,
+      "qnx_sched_prio": 20,
+      "qnx_ipc_latency_us": 9.95,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 778.5,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 301,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.875
+      },
+      "inference": {
+        "seq_id": 301,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:46Z",
+    "qnx_event": {
+      "seq_id": 102,
+      "priority": "PRIO_CRITICAL",
+      "confidence": 0.9941,
+      "qnx_sched_prio": 60,
+      "qnx_ipc_latency_us": 8.27,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 907.82,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 102,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941
+      },
+      "inference": {
+        "seq_id": 102,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:47Z",
+    "qnx_event": {
+      "seq_id": 103,
+      "priority": "PRIO_CRITICAL",
+      "confidence": 0.9941,
+      "qnx_sched_prio": 60,
+      "qnx_ipc_latency_us": 14.78,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 845.61,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 103,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941
+      },
+      "inference": {
+        "seq_id": 103,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:49Z",
+    "qnx_event": {
+      "seq_id": 202,
+      "priority": "PRIO_HIGH",
+      "confidence": 0.942,
+      "qnx_sched_prio": 40,
+      "qnx_ipc_latency_us": 1507.37,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 2076.18,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 202,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.942
+      },
+      "inference": {
+        "seq_id": 202,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:50Z",
+    "qnx_event": {
+      "seq_id": 302,
+      "priority": "PRIO_NORMAL",
+      "confidence": 0.875,
+      "qnx_sched_prio": 20,
+      "qnx_ipc_latency_us": 12.09,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 1143.35,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 302,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.875
+      },
+      "inference": {
+        "seq_id": 302,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:51Z",
+    "qnx_event": {
+      "seq_id": 104,
+      "priority": "PRIO_CRITICAL",
+      "confidence": 0.9941,
+      "qnx_sched_prio": 60,
+      "qnx_ipc_latency_us": 7.58,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 783.31,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 104,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941
+      },
+      "inference": {
+        "seq_id": 104,
+        "priority": "PRIO_CRITICAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:55Z",
+    "qnx_event": {
+      "seq_id": 203,
+      "priority": "PRIO_HIGH",
+      "confidence": 0.942,
+      "qnx_sched_prio": 40,
+      "qnx_ipc_latency_us": 9.81,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 3878.91,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 203,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.942
+      },
+      "inference": {
+        "seq_id": 203,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:40:57Z",
+    "qnx_event": {
+      "seq_id": 303,
+      "priority": "PRIO_NORMAL",
+      "confidence": 0.875,
+      "qnx_sched_prio": 20,
+      "qnx_ipc_latency_us": 8.64,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 2236.5,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 303,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.875
+      },
+      "inference": {
+        "seq_id": 303,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:41:00Z",
+    "qnx_event": {
+      "seq_id": 204,
+      "priority": "PRIO_HIGH",
+      "confidence": 0.942,
+      "qnx_sched_prio": 40,
+      "qnx_ipc_latency_us": 8.66,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 2247.42,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 204,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.942
+      },
+      "inference": {
+        "seq_id": 204,
+        "priority": "PRIO_HIGH",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  },
+  {
+    "timestamp_utc": "2026-12-14T13:41:00Z",
+    "qnx_event": {
+      "seq_id": 304,
+      "priority": "PRIO_NORMAL",
+      "confidence": 0.875,
+      "qnx_sched_prio": 20,
+      "qnx_ipc_latency_us": 7.51,
+      "qnx_runtime_verified": true
+    },
+    "gateway_rtt_ms": 855.61,
+    "gateway_response": {
+      "accepted": true,
+      "event": {
+        "seq_id": 304,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.875
+      },
+      "inference": {
+        "seq_id": 304,
+        "priority": "PRIO_NORMAL",
+        "confidence": 0.9941,
+        "bbox_xyxy": [
+          120,
+          80,
+          340,
+          420
+        ],
+        "verified_by_human": false,
+        "model_source": "kaggle_resq_rt_best_pt_tensor",
+        "predicted_class_idx": 4,
+        "predicted_label": "Actor005"
+      },
+      "qnx_runtime_verified": false,
+      "verified_by_human": false
+    }
+  }
+]
