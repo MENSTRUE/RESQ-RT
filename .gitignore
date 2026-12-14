@@ -80,3 +80,12 @@ logs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local demo video & build artifacts
+RESQ-RT_Documentation_Pack.zip
+demo_video_output/
+cinematic_build/
+final_pitch_build/
+demo_resq_rt*.mp4
+demo_resq_rt*.srt
+make_*.py
